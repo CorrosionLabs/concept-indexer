@@ -1,7 +1,7 @@
 {
   "id": "concept-indexer",
   "name": "Concept Indexer",
-  "version": "2.1.3",
+  "version": "2.1.4",
   "minAppVersion": "1.7.2",
   "description": "Automatically finds occurrences of selected concepts across your vault and creates links and concept pages.",
   "author": "Corrosion Labs",
