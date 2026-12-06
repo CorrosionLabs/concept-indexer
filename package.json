@@ -1,8 +1,7 @@
 {
   "name": "concept-indexer",
-  "version": "2.0.1",
-  "description": "Mechanical concept indexer for Obsidian with wikilinks, master pages, and global indexes.",
-  "author": "Corrosion Labs",
+  "version": "0.1.0",
+  "description": "Indexador mecánico de conceptos para Obsidian.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",

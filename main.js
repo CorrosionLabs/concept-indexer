@@ -1684,9 +1684,9 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       this.processingProgressFile.hidden = !this.progressFilePath;
     }
   }
-  renderCrossReferenceScope(container) {
+  async renderCrossReferenceScope(container) {
     var _a;
-    const candidates = this.plugin.getExistingMasterPageCandidates();
+    const candidates = await this.plugin.getExistingMasterPageCandidates();
     const list = container.createDiv();
     list.style.marginBottom = "8px";
     if (candidates.length === 0) {
@@ -1827,7 +1827,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       plan.blocks
     );
   }
-  render() {
+  async render() {
     const container = this.containerEl.children[1];
     container.empty();
     this.searchProgressLabel = null;
@@ -1892,7 +1892,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       this.plugin.openSettings();
     });
     if (this.crossReferenceMode) {
-      this.renderCrossReferenceScope(container);
+      await this.renderCrossReferenceScope(container);
       this.renderCrossReferenceResults(container);
       return;
     }
@@ -3276,15 +3276,27 @@ var ConceptIndexerPlugin = class extends import_obsidian.Plugin {
     const masterFolder = this.getMasterFolderName();
     return path.startsWith(`${masterFolder}/`) || path.includes(`/${masterFolder}/`);
   }
-  getExistingMasterPageCandidates() {
+  async getExistingMasterPageCandidates() {
     const indexBase = this.getGlobalIndexFileName().replace(/\.md$/i, "");
-    return this.app.vault.getMarkdownFiles().filter(
-      (file) => this.isMasterPage(file.path) && file.basename !== indexBase && !file.basename.includes(" + ")
-    ).map((file) => ({
-      file,
-      concept: file.basename,
-      scope: this.getParentFolder(file.path)
-    })).sort(
+    const files = this.app.vault.getMarkdownFiles().filter(
+      (file) => this.isMasterPage(file.path) && file.basename !== indexBase
+    );
+    const candidates = await Promise.all(
+      files.map(async (file) => {
+        const content = await this.app.vault.read(file);
+        if (!/^## References[ \t]*$/m.test(content)) {
+          return null;
+        }
+        return {
+          file,
+          concept: file.basename,
+          scope: this.getParentFolder(file.path)
+        };
+      })
+    );
+    return candidates.filter(
+      (candidate) => candidate !== null
+    ).sort(
       (a, b) => a.scope.localeCompare(b.scope) || a.concept.localeCompare(
         b.concept,
         void 0,

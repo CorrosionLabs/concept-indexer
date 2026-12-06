@@ -8,6 +8,14 @@ Mechanical concept indexer for Obsidian.
 
 Concept Indexer searches for a concept across your Markdown vault, creates wikilinks, generates master pages with contextual references, and maintains a global concept index.
 
+## Recent Bug Fixes
+
+### Cross-Reference Analysis
+
+- Fixed an issue where master pages with ` + ` in their filenames were excluded from cross-reference analysis, including indexes created from multiple folders.
+- Master pages are now identified by their Markdown structure rather than their filenames. Existing cross-reference indexes and the global concept index remain excluded.
+- Existing master pages do not need to be renamed or regenerated.
+
 ## What's New in v2.1.0
 
 ### Search Scope
