@@ -197,7 +197,11 @@ It does not use:
 
 ## License
 
-MIT
+Concept Indexer is distributed under the **Corrosion Labs Source-Available Non-Commercial License**.
+
+The software is free to use. Its source code may be studied, modified, and reused for non-commercial purposes, subject to the attribution requirements of the license. Commercial exploitation requires prior written permission from Corrosion Labs.
+
+See [LICENSE.md](LICENSE.md) for the full license terms.
 
 ## Author
 
