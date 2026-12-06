@@ -1,6 +1,6 @@
 {
   "name": "concept-indexer",
-  "version": "0.1.0",
+  "version": "2.1.3",
   "description": "Indexador mecánico de conceptos para Obsidian.",
   "main": "main.js",
   "scripts": {
