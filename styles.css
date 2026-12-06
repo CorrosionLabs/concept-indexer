@@ -28,3 +28,263 @@
 .concept-indexer-master-page-setting .setting-item-control input {
 	width: 100%;
 }
+
+.concept-indexer-view-container {
+	padding: 8px 10px;
+}
+
+.concept-indexer-header,
+.concept-indexer-mode-row,
+.concept-indexer-concept-row,
+.concept-indexer-all-vault-row,
+.concept-indexer-processing-mode-row,
+.concept-indexer-access-row,
+.concept-indexer-cross-controls {
+	display: flex;
+}
+
+.concept-indexer-header,
+.concept-indexer-concept-row,
+.concept-indexer-all-vault-row,
+.concept-indexer-processing-mode-row,
+.concept-indexer-folder-row-layout {
+	align-items: center;
+}
+
+.concept-indexer-header {
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.concept-indexer-logo {
+	display: block;
+	flex: 1;
+	height: auto;
+	min-width: 0;
+	width: 100%;
+}
+
+.concept-indexer-mode-row {
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.concept-indexer-concept-row {
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.concept-indexer-all-vault-row {
+	gap: 6px;
+	margin: 2px 0 4px 0;
+}
+
+.concept-indexer-processing-mode-row {
+	gap: 12px;
+	margin: 4px 0 8px 0;
+	font-size: 0.9em;
+}
+
+.concept-indexer-flex-fill {
+	flex: 1;
+}
+
+.concept-indexer-flex-input {
+	flex: 1;
+	min-width: 0;
+}
+
+.concept-indexer-folder-row-layout {
+	display: flex;
+	gap: 6px;
+	min-height: 30px;
+	padding-left: var(--concept-indexer-folder-indent);
+}
+
+.concept-indexer-folder-expander,
+.concept-indexer-folder-expander-empty {
+	display: inline-block;
+	user-select: none;
+	width: 16px;
+}
+
+.concept-indexer-folder-expander {
+	cursor: pointer;
+}
+
+.concept-indexer-folder-expander-empty {
+	cursor: default;
+}
+
+.concept-indexer-folder-label {
+	cursor: pointer;
+	flex: 1;
+}
+
+.concept-indexer-cross-scope-list {
+	margin-bottom: 8px;
+}
+
+.concept-indexer-cross-scope-heading {
+	display: block;
+	margin: 6px 0 2px;
+}
+
+.concept-indexer-cross-scope-row {
+	display: block;
+	margin: 4px 0 4px 12px;
+}
+
+.concept-indexer-cross-controls {
+	gap: 6px;
+	margin: 6px 0 8px;
+}
+
+.concept-indexer-cross-results {
+	margin: 8px 0;
+}
+
+.concept-indexer-cross-result-list {
+	margin: 2px 0 8px 18px;
+}
+
+.concept-indexer-scope-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 4px 0;
+}
+
+.concept-indexer-scope-toggle {
+	padding: 2px 8px;
+}
+
+.concept-indexer-folder-tree {
+	margin-bottom: 6px;
+}
+
+.concept-indexer-options-heading {
+	display: block;
+	margin: 6px 0 4px;
+}
+
+.concept-indexer-options-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 8px;
+	font-size: 0.9em;
+}
+
+.concept-indexer-search-progress {
+	margin-bottom: 8px;
+	font-size: 0.9em;
+}
+
+.concept-indexer-processing-progress {
+	margin: 6px 0 8px;
+	font-size: 0.9em;
+}
+
+.concept-indexer-progress-bar {
+	display: block;
+	width: calc(100% + 20px);
+	height: 14px;
+	margin-top: 4px;
+	margin-left: -10px;
+}
+
+.concept-indexer-progress-file {
+	margin-top: 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.concept-indexer-top-process-row {
+	margin-bottom: 8px;
+}
+
+.concept-indexer-full-width {
+	width: 100%;
+}
+
+.concept-indexer-access-row {
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.concept-indexer-ready {
+	margin: 6px 0;
+	opacity: 0.8;
+}
+
+.concept-indexer-result-header {
+	margin: 6px 0 4px;
+}
+
+.concept-indexer-result-summary,
+.concept-indexer-group-title {
+	font-size: 0.9em;
+}
+
+.concept-indexer-group-title {
+	font-weight: 600;
+	margin: 6px 0 2px;
+}
+
+.concept-indexer-empty-results {
+	margin: 4px 0;
+}
+
+.concept-indexer-result-list {
+	margin: 2px 0 6px;
+	padding-left: 18px;
+}
+
+.concept-indexer-result-item {
+	margin: 1px 0;
+	line-height: 1.25;
+}
+
+.concept-indexer-bottom-process-row {
+	margin-top: 8px;
+}
+
+.concept-indexer-settings-button {
+	flex: 0 0 auto;
+}
+
+.concept-indexer-modal-buttons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.concept-indexer-settings-logo {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0 0 8px;
+}
+
+.concept-indexer-settings-section-heading {
+	margin-top: 24px;
+}
+
+.concept-indexer-settings-report {
+	margin-top: 8px;
+}
+
+.concept-indexer-analysis-section {
+	margin-bottom: 14px;
+}
+
+.concept-indexer-analysis-list {
+	margin: 4px 0 0 18px;
+}
+
+.concept-indexer-block-heading {
+	display: block;
+}

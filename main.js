@@ -1269,7 +1269,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
   }
   async onOpen() {
     this.initializeExpandedFolders();
-    this.render();
+    await this.render();
   }
   persistUiState() {
     void this.plugin.updateUiState({
@@ -1285,7 +1285,9 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
     });
   }
   requestRender() {
-    this.render();
+    this.render().catch((error) => {
+      console.error("Failed to render Concept Indexer view", error);
+    });
   }
   initializeExpandedFolders() {
     const tree = this.buildFolderTree();
@@ -1372,26 +1374,26 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
     }
     this.groups = [];
     this.persistUiState();
-    this.render();
+    this.render().catch((error) => {
+      console.error("Failed to render Concept Indexer view", error);
+    });
   }
   renderFolderTree(container, nodes, depth = 0) {
     for (const node of nodes) {
       const row = container.createDiv({
         cls: "concept-indexer-folder-row"
       });
-      row.style.display = "flex";
-      row.style.alignItems = "center";
-      row.style.gap = "6px";
-      row.style.paddingLeft = `${depth * 18}px`;
-      row.style.minHeight = "30px";
+      row.addClass("concept-indexer-folder-row-layout");
+      row.setCssProps({
+        "--concept-indexer-folder-indent": `${depth * 18}px`
+      });
       const hasChildren = node.children.length > 0;
       const expander = row.createSpan({
         text: hasChildren ? this.expandedFolders.has(node.path) ? "\u25BE" : "\u25B8" : ""
       });
-      expander.style.display = "inline-block";
-      expander.style.width = "16px";
-      expander.style.cursor = hasChildren ? "pointer" : "default";
-      expander.style.userSelect = "none";
+      expander.addClass(
+        hasChildren ? "concept-indexer-folder-expander" : "concept-indexer-folder-expander-empty"
+      );
       if (hasChildren) {
         expander.addEventListener("click", () => {
           if (this.expandedFolders.has(node.path)) {
@@ -1399,7 +1401,9 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
           } else {
             this.expandedFolders.add(node.path);
           }
-          this.render();
+          this.render().catch((error) => {
+            console.error("Failed to render Concept Indexer view", error);
+          });
         });
       }
       const checkbox = row.createEl("input", {
@@ -1421,8 +1425,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
       const label = row.createSpan({
         text: node.name
       });
-      label.style.cursor = "pointer";
-      label.style.flex = "1";
+      label.addClass("concept-indexer-folder-label");
       label.addEventListener("click", () => {
         if (this.scopeAll || selectedByAncestor) {
           return;
@@ -1460,7 +1463,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
     this.searchCurrent = 0;
     this.searchTotal = 0;
     this.groups = [];
-    this.render();
+    await this.render();
     try {
       if (this.scopeAll) {
         const results = await this.plugin.searchConcept(
@@ -1527,7 +1530,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
       this.searchPhase = "";
       this.searchCurrent = 0;
       this.searchTotal = 0;
-      this.render();
+      await this.render();
     }
   }
   toggleCrossReferenceMode() {
@@ -1537,7 +1540,9 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
       this.crossReferenceError = "";
       this.crossReferenceSearching = false;
     }
-    this.render();
+    this.render().catch((error) => {
+      console.error("Failed to render Concept Indexer view", error);
+    });
   }
   async searchCrossReferences() {
     if (this.crossSelectedPaths.size < 2) {
@@ -1548,7 +1553,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
     this.crossReferenceSearching = true;
     this.crossReferencePlan = null;
     this.crossReferenceError = "";
-    this.render();
+    await this.render();
     try {
       const plan = await this.plugin.previewCrossReferenceIndex(
         requestedPaths
@@ -1563,7 +1568,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
       this.crossReferenceError = `${this.plugin.t("crossReferenceSearchFailed")} ${error instanceof Error ? error.message : ""}`;
     } finally {
       this.crossReferenceSearching = false;
-      this.render();
+      await this.render();
     }
   }
   async generateCrossReferences() {
@@ -1572,14 +1577,14 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
       return;
     }
     this.crossReferenceSearching = true;
-    this.render();
+    await this.render();
     try {
       await this.plugin.generateCrossReferenceIndex(
         Array.from(this.crossSelectedPaths)
       );
     } finally {
       this.crossReferenceSearching = false;
-      this.render();
+      await this.render();
     }
   }
   processConcept() {
@@ -1614,7 +1619,7 @@ var ConceptIndexerView = class extends import_obsidian.ItemView {
     this.progressCurrent = 0;
     this.progressTotal = 0;
     this.progressFilePath = "";
-    this.render();
+    await this.render();
     try {
       const summary = await this.plugin.processConcept(
         this.concept,
@@ -1657,7 +1662,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       this.progressCurrent = 0;
       this.progressTotal = 0;
       this.progressFilePath = "";
-      this.render();
+      await this.render();
     }
   }
   updateSearchProgressDisplay() {
@@ -1688,7 +1693,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     var _a;
     const candidates = await this.plugin.getExistingMasterPageCandidates();
     const list = container.createDiv();
-    list.style.marginBottom = "8px";
+    list.addClass("concept-indexer-cross-scope-list");
     if (candidates.length === 0) {
       list.createEl("p", {
         text: this.plugin.t("noMasterPages")
@@ -1705,12 +1710,10 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       const heading = list.createEl("strong", {
         text: scope || this.plugin.t("allVault")
       });
-      heading.style.display = "block";
-      heading.style.margin = "6px 0 2px 0";
+      heading.addClass("concept-indexer-cross-scope-heading");
       for (const candidate of group) {
         const row = list.createEl("label");
-        row.style.display = "block";
-        row.style.margin = "4px 0 4px 12px";
+        row.addClass("concept-indexer-cross-scope-row");
         const checkbox = row.createEl("input", {
           type: "checkbox"
         });
@@ -1741,22 +1744,22 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
           }
           this.crossReferencePlan = null;
           this.crossReferenceError = "";
-          this.render();
+          this.render().catch((error) => {
+            console.error("Failed to render Concept Indexer view", error);
+          });
         });
       }
     }
   }
   renderCrossReferenceResults(container) {
     const controls = container.createDiv();
-    controls.style.display = "flex";
-    controls.style.gap = "6px";
-    controls.style.margin = "6px 0 8px 0";
+    controls.addClass("concept-indexer-cross-controls");
     const searchButton = controls.createEl("button", {
       text: this.plugin.t("searchCrossReferences")
     });
     searchButton.addClass("mod-cta");
     searchButton.disabled = this.crossSelectedPaths.size < 2 || this.crossReferenceSearching;
-    searchButton.style.flex = "1";
+    searchButton.addClass("concept-indexer-flex-fill");
     searchButton.addEventListener("click", () => {
       void this.searchCrossReferences();
     });
@@ -1764,12 +1767,12 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       text: this.plugin.t("generateCrossReferences")
     });
     generateButton.disabled = !this.crossReferencePlan || this.crossReferencePlan.documentCount === 0 && this.crossReferencePlan.blockCount === 0 || this.crossReferenceSearching;
-    generateButton.style.flex = "1";
+    generateButton.addClass("concept-indexer-flex-fill");
     generateButton.addEventListener("click", () => {
       void this.generateCrossReferences();
     });
     const results = container.createDiv();
-    results.style.margin = "8px 0";
+    results.addClass("concept-indexer-cross-results");
     if (this.crossReferenceSearching) {
       results.createEl("p", {
         text: this.plugin.t("searching")
@@ -1801,7 +1804,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     const renderResultSection = (title, items) => {
       results.createEl("strong", { text: title });
       const list = results.createEl("ul");
-      list.style.margin = "2px 0 8px 18px";
+      list.addClass("concept-indexer-cross-result-list");
       for (const item of items) {
         const row = list.createEl("li");
         const link = row.createEl("a", {
@@ -1835,31 +1838,22 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     this.processingProgressLabel = null;
     this.processingProgressBar = null;
     this.processingProgressFile = null;
-    container.style.padding = "8px 10px";
+    container.addClass("concept-indexer-view-container");
     const header = container.createDiv();
-    header.style.display = "flex";
-    header.style.alignItems = "center";
-    header.style.gap = "8px";
-    header.style.marginBottom = "8px";
+    header.addClass("concept-indexer-header");
     const logo = header.createEl("img", {
       attr: {
         src: this.plugin.getLogoResourcePath(),
         alt: this.plugin.t("title")
       }
     });
-    logo.style.display = "block";
-    logo.style.flex = "1";
-    logo.style.minWidth = "0";
-    logo.style.width = "100%";
-    logo.style.height = "auto";
+    logo.addClass("concept-indexer-logo");
     const modeRow = container.createDiv();
-    modeRow.style.display = "flex";
-    modeRow.style.gap = "8px";
-    modeRow.style.marginBottom = "10px";
+    modeRow.addClass("concept-indexer-mode-row");
     const indexModeButton = modeRow.createEl("button", {
       text: this.plugin.t("indexMode")
     });
-    indexModeButton.style.flex = "1";
+    indexModeButton.addClass("concept-indexer-flex-fill");
     if (!this.crossReferenceMode) {
       indexModeButton.addClass("mod-cta");
     }
@@ -1871,7 +1865,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     const crossModeButton = modeRow.createEl("button", {
       text: this.plugin.t("crossReferences")
     });
-    crossModeButton.style.flex = "1";
+    crossModeButton.addClass("concept-indexer-flex-fill");
     if (this.crossReferenceMode) {
       crossModeButton.addClass("mod-cta");
     }
@@ -1886,7 +1880,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       }
     });
     settingsButton.title = this.plugin.t("settingsTitle");
-    settingsButton.style.flex = "0 0 auto";
+    settingsButton.addClass("concept-indexer-settings-button");
     (0, import_obsidian.setIcon)(settingsButton, "settings");
     settingsButton.addEventListener("click", () => {
       this.plugin.openSettings();
@@ -1898,17 +1892,13 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     }
     let conceptInput = this.concept;
     const conceptRow = container.createDiv();
-    conceptRow.style.display = "flex";
-    conceptRow.style.gap = "6px";
-    conceptRow.style.alignItems = "center";
-    conceptRow.style.marginBottom = "8px";
+    conceptRow.addClass("concept-indexer-concept-row");
     const input = conceptRow.createEl("input", {
       type: "text",
       placeholder: this.plugin.t("exampleConcept")
     });
     input.value = this.concept;
-    input.style.flex = "1";
-    input.style.minWidth = "0";
+    input.addClass("concept-indexer-flex-input");
     input.addEventListener("input", () => {
       conceptInput = input.value.trim();
       this.concept = input.value;
@@ -1935,7 +1925,9 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       this.concept = selected;
       this.groups = [];
       this.persistUiState();
-      this.render();
+      this.render().catch((error) => {
+        console.error("Failed to render Concept Indexer view", error);
+      });
     });
     const searchButton = conceptRow.createEl("button", {
       text: this.plugin.t("search")
@@ -1951,44 +1943,35 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     });
     if (this.isSearching) {
       const box = container.createDiv();
-      box.style.marginBottom = "8px";
-      box.style.fontSize = "0.9em";
+      box.addClass("concept-indexer-search-progress");
       this.searchProgressLabel = box.createSpan({
         text: `${this.searchPhase} ` + (this.searchTotal > 0 ? `${this.searchCurrent}/${this.searchTotal}` : "")
       });
       const searchProgress = box.createEl("progress");
       this.searchProgressBar = searchProgress;
-      searchProgress.style.width = "calc(100% + 20px)";
-      searchProgress.style.height = "14px";
-      searchProgress.style.display = "block";
-      searchProgress.style.marginTop = "4px";
-      searchProgress.style.marginLeft = "-10px";
+      searchProgress.addClass("concept-indexer-progress-bar");
       this.updateSearchProgressDisplay();
     }
     const scopeHeader = container.createDiv();
-    scopeHeader.style.display = "flex";
-    scopeHeader.style.alignItems = "center";
-    scopeHeader.style.justifyContent = "space-between";
-    scopeHeader.style.margin = "4px 0";
+    scopeHeader.addClass("concept-indexer-scope-header");
     scopeHeader.createEl("strong", {
       text: this.plugin.t("scope")
     });
     const scopeToggle = scopeHeader.createEl("button", {
       text: this.scopeCollapsed ? "\u25B8" : "\u25BE"
     });
-    scopeToggle.style.padding = "2px 8px";
+    scopeToggle.addClass("concept-indexer-scope-toggle");
     scopeToggle.title = this.plugin.t("collapseExpandScope");
     scopeToggle.addEventListener("click", () => {
       this.scopeCollapsed = !this.scopeCollapsed;
       this.persistUiState();
-      this.render();
+      this.render().catch((error) => {
+        console.error("Failed to render Concept Indexer view", error);
+      });
     });
     if (!this.scopeCollapsed) {
       const allVaultRow = container.createDiv();
-      allVaultRow.style.display = "flex";
-      allVaultRow.style.alignItems = "center";
-      allVaultRow.style.gap = "6px";
-      allVaultRow.style.margin = "2px 0 4px 0";
+      allVaultRow.addClass("concept-indexer-all-vault-row");
       const allVaultCheckbox = allVaultRow.createEl("input", {
         type: "checkbox"
       });
@@ -2002,7 +1985,9 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
           }
           this.groups = [];
           this.persistUiState();
-          this.render();
+          this.render().catch((error) => {
+            console.error("Failed to render Concept Indexer view", error);
+          });
         }
       );
       allVaultRow.createSpan({
@@ -2011,18 +1996,13 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       const folderTree = container.createDiv({
         cls: "concept-indexer-folder-tree"
       });
-      folderTree.style.marginBottom = "6px";
       this.renderFolderTree(
         folderTree,
         this.buildFolderTree()
       );
       if (!this.scopeAll && this.selectedFolders.size > 1) {
         const modeRow2 = container.createDiv();
-        modeRow2.style.display = "flex";
-        modeRow2.style.alignItems = "center";
-        modeRow2.style.gap = "12px";
-        modeRow2.style.margin = "4px 0 8px 0";
-        modeRow2.style.fontSize = "0.9em";
+        modeRow2.addClass("concept-indexer-processing-mode-row");
         modeRow2.createSpan({
           text: `${this.plugin.t("processing")}:`
         });
@@ -2039,7 +2019,9 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
               this.processingMode = "together";
               this.groups = [];
               this.persistUiState();
-              this.render();
+              this.render().catch((error) => {
+                console.error("Failed to render Concept Indexer view", error);
+              });
             }
           }
         );
@@ -2059,7 +2041,9 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
               this.processingMode = "separate";
               this.groups = [];
               this.persistUiState();
-              this.render();
+              this.render().catch((error) => {
+                console.error("Failed to render Concept Indexer view", error);
+              });
             }
           }
         );
@@ -2072,14 +2056,9 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     const optionsHeader = optionsBlock.createEl("strong", {
       text: this.plugin.t("options")
     });
-    optionsHeader.style.display = "block";
-    optionsHeader.style.margin = "6px 0 4px 0";
+    optionsHeader.addClass("concept-indexer-options-heading");
     const optionsRow = optionsBlock.createDiv();
-    optionsRow.style.display = "flex";
-    optionsRow.style.flexWrap = "wrap";
-    optionsRow.style.gap = "10px";
-    optionsRow.style.marginBottom = "8px";
-    optionsRow.style.fontSize = "0.9em";
+    optionsRow.addClass("concept-indexer-options-row");
     const addOption = (labelText, value, onChange) => {
       const label = optionsRow.createEl("label");
       const checkbox = label.createEl("input", {
@@ -2137,33 +2116,25 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     container.insertBefore(optionsBlock, scopeHeader);
     if (this.isProcessing) {
       const box = container.createDiv();
-      box.style.margin = "6px 0 8px 0";
-      box.style.fontSize = "0.9em";
+      box.addClass("concept-indexer-processing-progress");
       this.processingProgressLabel = box.createSpan({
         text: `${this.progressPhase} ` + (this.progressTotal > 0 ? `${this.progressCurrent}/${this.progressTotal}` : "")
       });
       const processingProgress = box.createEl("progress");
       this.processingProgressBar = processingProgress;
-      processingProgress.style.width = "calc(100% + 20px)";
-      processingProgress.style.height = "14px";
-      processingProgress.style.display = "block";
-      processingProgress.style.marginTop = "4px";
-      processingProgress.style.marginLeft = "-10px";
+      processingProgress.addClass("concept-indexer-progress-bar");
       this.processingProgressFile = box.createDiv();
-      this.processingProgressFile.style.marginTop = "4px";
-      this.processingProgressFile.style.overflow = "hidden";
-      this.processingProgressFile.style.textOverflow = "ellipsis";
-      this.processingProgressFile.style.whiteSpace = "nowrap";
+      this.processingProgressFile.addClass("concept-indexer-progress-file");
       this.updateProcessingProgressDisplay();
     }
     if (this.groups.length > 0) {
       const topProcessRow = container.createDiv();
-      topProcessRow.style.marginBottom = "8px";
+      topProcessRow.addClass("concept-indexer-top-process-row");
       const button = topProcessRow.createEl("button", {
         text: this.isProcessing ? this.plugin.t("processingButton") : this.plugin.t("process")
       });
       button.addClass("mod-cta");
-      button.style.width = "100%";
+      button.addClass("concept-indexer-full-width");
       button.disabled = this.isProcessing || this.isSearching;
       button.addEventListener(
         "click",
@@ -2176,13 +2147,11 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
     }
     if (this.groups.length > 0) {
       const accessRow = container.createDiv();
-      accessRow.style.display = "flex";
-      accessRow.style.gap = "6px";
-      accessRow.style.marginBottom = "8px";
+      accessRow.addClass("concept-indexer-access-row");
       const masterButton = accessRow.createEl("button", {
         text: this.plugin.t("openMaster")
       });
-      masterButton.style.flex = "1";
+      masterButton.addClass("concept-indexer-flex-fill");
       masterButton.addEventListener(
         "click",
         () => {
@@ -2196,7 +2165,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       const indexButton = accessRow.createEl("button", {
         text: this.plugin.t("openIndex")
       });
-      indexButton.style.flex = "1";
+      indexButton.addClass("concept-indexer-flex-fill");
       indexButton.addEventListener(
         "click",
         () => {
@@ -2211,8 +2180,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       const ready = container.createEl("p", {
         text: this.plugin.t("ready")
       });
-      ready.style.margin = "6px 0";
-      ready.style.opacity = "0.8";
+      ready.addClass("concept-indexer-ready");
       return;
     }
     const totalNotes = new Set(
@@ -2230,13 +2198,13 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       0
     );
     const resultHeader = container.createDiv();
-    resultHeader.style.margin = "6px 0 4px 0";
+    resultHeader.addClass("concept-indexer-result-header");
     resultHeader.createEl("strong", {
       text: this.concept
     });
     resultHeader.createEl("div", {
       text: `${totalNotes} ${this.plugin.t("notes")} \xB7 ${totalOccurrences} ${this.plugin.t("occurrences")}`
-    }).style.fontSize = "0.9em";
+    }).addClass("concept-indexer-result-summary");
     for (const group of this.groups) {
       if (this.processingMode === "separate" && this.groups.length > 1) {
         const groupOccurrences = group.results.reduce(
@@ -2246,24 +2214,20 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
         const groupTitle = container.createEl("div", {
           text: `${group.name} \xB7 ${group.results.length} ${this.plugin.t("notes")} \xB7 ${groupOccurrences} ${this.plugin.t("occurrences")}`
         });
-        groupTitle.style.fontWeight = "600";
-        groupTitle.style.margin = "6px 0 2px 0";
-        groupTitle.style.fontSize = "0.9em";
+        groupTitle.addClass("concept-indexer-group-title");
       }
       if (group.results.length === 0) {
         const empty = container.createEl("p", {
           text: this.plugin.t("noMatches")
         });
-        empty.style.margin = "4px 0";
+        empty.addClass("concept-indexer-empty-results");
         continue;
       }
       const list = container.createEl("ul");
-      list.style.margin = "2px 0 6px 0";
-      list.style.paddingLeft = "18px";
+      list.addClass("concept-indexer-result-list");
       for (const result of group.results) {
         const item = list.createEl("li");
-        item.style.margin = "1px 0";
-        item.style.lineHeight = "1.25";
+        item.addClass("concept-indexer-result-item");
         const link = item.createEl("a", {
           text: result.file.path,
           href: "#"
@@ -2283,7 +2247,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       }
     }
     const bottomProcessRow = container.createDiv();
-    bottomProcessRow.style.marginTop = "8px";
+    bottomProcessRow.addClass("concept-indexer-bottom-process-row");
     const bottomButton = bottomProcessRow.createEl(
       "button",
       {
@@ -2291,7 +2255,7 @@ ${this.plugin.t("globalIndexesUpdated")}: ${summary.globalIndexesUpdated}`,
       }
     );
     bottomButton.addClass("mod-cta");
-    bottomButton.style.width = "100%";
+    bottomButton.addClass("concept-indexer-full-width");
     bottomButton.disabled = this.isProcessing || this.isSearching;
     bottomButton.addEventListener(
       "click",
@@ -2340,10 +2304,7 @@ var CleanupConfirmModal = class extends import_obsidian.Modal {
       text: `${this.plugin.t("conflict")}: ${(_e = counts.get("conflict")) != null ? _e : 0}`
     });
     const buttons = contentEl.createDiv();
-    buttons.style.display = "flex";
-    buttons.style.justifyContent = "flex-end";
-    buttons.style.gap = "8px";
-    buttons.style.marginTop = "16px";
+    buttons.addClass("concept-indexer-modal-buttons");
     buttons.createEl("button", {
       text: this.plugin.t("cancel")
     }).addEventListener("click", () => this.close());
@@ -2371,10 +2332,7 @@ var ConceptIndexerSettingTab = class extends import_obsidian.PluginSettingTab {
         alt: this.plugin.t("settingsTitle")
       }
     });
-    logo.style.display = "block";
-    logo.style.width = "100%";
-    logo.style.height = "auto";
-    logo.style.margin = "0 0 8px 0";
+    logo.addClass("concept-indexer-settings-logo");
     const settings = this.plugin.getSettings();
     new import_obsidian.Setting(containerEl).setName(this.plugin.t("language")).setDesc(this.plugin.t("languageDesc")).addDropdown((dropdown) => {
       dropdown.addOption("en", "English").addOption("es", "Espa\xF1ol").addOption("fr", "Fran\xE7ais").addOption("de", "Deutsch").addOption("pt-BR", "Portugu\xEAs (Brasil)").addOption("pl", "Polski").addOption("ja", "\u65E5\u672C\u8A9E").addOption("zh-CN", "\u7B80\u4F53\u4E2D\u6587").setValue(settings.language).onChange(async (value) => {
@@ -2450,12 +2408,12 @@ var ConceptIndexerSettingTab = class extends import_obsidian.PluginSettingTab {
       });
       area.inputEl.rows = 6;
     });
-    const maintenanceHeading = containerEl.createEl("h3", {
-      text: this.plugin.t("maintenance")
-    });
-    maintenanceHeading.style.marginTop = "24px";
+    const maintenanceHeading = new import_obsidian.Setting(containerEl).setName(this.plugin.t("maintenance")).setHeading();
+    maintenanceHeading.settingEl.addClass(
+      "concept-indexer-settings-section-heading"
+    );
     const analysisReport = containerEl.createDiv();
-    analysisReport.style.marginTop = "8px";
+    analysisReport.addClass("concept-indexer-settings-report");
     new import_obsidian.Setting(containerEl).setName(this.plugin.t("changeAnalysis")).addButton((button) => {
       button.setButtonText(this.plugin.t("analyzeChanges")).setCta().onClick(async () => {
         analysisReport.empty();
@@ -2469,12 +2427,12 @@ var ConceptIndexerSettingTab = class extends import_obsidian.PluginSettingTab {
           }
           for (const master of analysis.masters) {
             const section = analysisReport.createDiv();
-            section.style.marginBottom = "14px";
+            section.addClass("concept-indexer-analysis-section");
             section.createEl("strong", {
               text: `${master.path} \u2014 ${master.exists ? this.plugin.t("existing") : this.plugin.t("deleted")}`
             });
             const list = section.createEl("ul");
-            list.style.margin = "4px 0 0 18px";
+            list.addClass("concept-indexer-analysis-list");
             const addLine = (text) => {
               list.createEl("li", { text });
             };
@@ -2501,7 +2459,7 @@ var ConceptIndexerSettingTab = class extends import_obsidian.PluginSettingTab {
             const heading = analysisReport.createEl("strong", {
               text: this.plugin.t("sharedReferences")
             });
-            heading.style.display = "block";
+            heading.addClass("concept-indexer-block-heading");
             const list = analysisReport.createEl("ul");
             for (const entry of analysis.sharedEntries) {
               list.createEl("li", {
@@ -2518,7 +2476,7 @@ var ConceptIndexerSettingTab = class extends import_obsidian.PluginSettingTab {
     });
     let cleanupSelect = null;
     const cleanupReport = containerEl.createDiv();
-    cleanupReport.style.marginTop = "8px";
+    cleanupReport.addClass("concept-indexer-settings-report");
     new import_obsidian.Setting(containerEl).setName(this.plugin.t("cleanupPreview")).addDropdown((dropdown) => {
       dropdown.addOption(
         "",
@@ -2662,10 +2620,10 @@ var ConceptIndexerSettingTab = class extends import_obsidian.PluginSettingTab {
         text: `${this.plugin.t("analysisFailed")} ${error instanceof Error ? error.message : ""}`
       });
     });
-    const documentationHeading = containerEl.createEl("h3", {
-      text: this.plugin.t("documentation")
-    });
-    documentationHeading.style.marginTop = "24px";
+    const documentationHeading = new import_obsidian.Setting(containerEl).setName(this.plugin.t("documentation")).setHeading();
+    documentationHeading.settingEl.addClass(
+      "concept-indexer-settings-section-heading"
+    );
     new import_obsidian.Setting(containerEl).setName(this.plugin.t("documentation")).addButton((button) => {
       button.setButtonText(this.plugin.t("openManual")).onClick(() => {
         const language = settings.language === "es" ? "es" : "en";
@@ -3255,7 +3213,7 @@ var ConceptIndexerPlugin = class extends import_obsidian.Plugin {
       type: VIEW_TYPE_CONCEPT_INDEXER,
       active: true
     });
-    this.app.workspace.revealLeaf(leaf);
+    await this.app.workspace.revealLeaf(leaf);
   }
   getOrCreateRightLeaf() {
     const existingLeaves = this.app.workspace.getLeavesOfType(

@@ -1502,7 +1502,7 @@ class ConceptIndexerView extends ItemView {
 
 	async onOpen() {
 		this.initializeExpandedFolders();
-		this.render();
+		await this.render();
 	}
 
 	private persistUiState() {
@@ -1521,7 +1521,9 @@ class ConceptIndexerView extends ItemView {
 	}
 
 	requestRender() {
-		this.render();
+		this.render().catch((error) => {
+			console.error("Failed to render Concept Indexer view", error);
+		});
 	}
 
 	private initializeExpandedFolders() {
@@ -1647,7 +1649,9 @@ class ConceptIndexerView extends ItemView {
 
 		this.groups = [];
 		this.persistUiState();
-		this.render();
+		this.render().catch((error) => {
+			console.error("Failed to render Concept Indexer view", error);
+		});
 	}
 
 	private renderFolderTree(
@@ -1660,11 +1664,10 @@ class ConceptIndexerView extends ItemView {
 				cls: "concept-indexer-folder-row"
 			});
 
-			row.style.display = "flex";
-			row.style.alignItems = "center";
-			row.style.gap = "6px";
-			row.style.paddingLeft = `${depth * 18}px`;
-			row.style.minHeight = "30px";
+			row.addClass("concept-indexer-folder-row-layout");
+			row.setCssProps({
+				"--concept-indexer-folder-indent": `${depth * 18}px`
+			});
 
 			const hasChildren = node.children.length > 0;
 
@@ -1676,12 +1679,11 @@ class ConceptIndexerView extends ItemView {
 					: ""
 			});
 
-			expander.style.display = "inline-block";
-			expander.style.width = "16px";
-			expander.style.cursor = hasChildren
-				? "pointer"
-				: "default";
-			expander.style.userSelect = "none";
+			expander.addClass(
+				hasChildren
+					? "concept-indexer-folder-expander"
+					: "concept-indexer-folder-expander-empty"
+			);
 
 			if (hasChildren) {
 				expander.addEventListener("click", () => {
@@ -1691,7 +1693,9 @@ class ConceptIndexerView extends ItemView {
 						this.expandedFolders.add(node.path);
 					}
 
-					this.render();
+					this.render().catch((error) => {
+						console.error("Failed to render Concept Indexer view", error);
+					});
 				});
 			}
 
@@ -1724,8 +1728,7 @@ class ConceptIndexerView extends ItemView {
 				text: node.name
 			});
 
-			label.style.cursor = "pointer";
-			label.style.flex = "1";
+			label.addClass("concept-indexer-folder-label");
 
 			label.addEventListener("click", () => {
 				if (
@@ -1779,7 +1782,7 @@ class ConceptIndexerView extends ItemView {
 		this.searchCurrent = 0;
 		this.searchTotal = 0;
 		this.groups = [];
-		this.render();
+		await this.render();
 
 		try {
 			if (this.scopeAll) {
@@ -1863,7 +1866,7 @@ class ConceptIndexerView extends ItemView {
 			this.searchPhase = "";
 			this.searchCurrent = 0;
 			this.searchTotal = 0;
-			this.render();
+			await this.render();
 		}
 	}
 
@@ -1877,7 +1880,9 @@ class ConceptIndexerView extends ItemView {
 			this.crossReferenceSearching = false;
 		}
 
-		this.render();
+		this.render().catch((error) => {
+			console.error("Failed to render Concept Indexer view", error);
+		});
 	}
 
 	private async searchCrossReferences() {
@@ -1891,7 +1896,7 @@ class ConceptIndexerView extends ItemView {
 		this.crossReferenceSearching = true;
 		this.crossReferencePlan = null;
 		this.crossReferenceError = "";
-		this.render();
+		await this.render();
 
 		try {
 			const plan =
@@ -1915,7 +1920,7 @@ class ConceptIndexerView extends ItemView {
 				`${error instanceof Error ? error.message : ""}`;
 		} finally {
 			this.crossReferenceSearching = false;
-			this.render();
+			await this.render();
 		}
 	}
 
@@ -1930,7 +1935,7 @@ class ConceptIndexerView extends ItemView {
 		}
 
 		this.crossReferenceSearching = true;
-		this.render();
+		await this.render();
 
 		try {
 			await this.plugin.generateCrossReferenceIndex(
@@ -1938,7 +1943,7 @@ class ConceptIndexerView extends ItemView {
 			);
 		} finally {
 			this.crossReferenceSearching = false;
-			this.render();
+			await this.render();
 		}
 	}
 
@@ -1985,7 +1990,7 @@ class ConceptIndexerView extends ItemView {
 		this.progressCurrent = 0;
 		this.progressTotal = 0;
 		this.progressFilePath = "";
-		this.render();
+		await this.render();
 
 		try {
 			const summary =
@@ -2033,7 +2038,7 @@ class ConceptIndexerView extends ItemView {
 			this.progressCurrent = 0;
 			this.progressTotal = 0;
 			this.progressFilePath = "";
-			this.render();
+			await this.render();
 		}
 	}
 
@@ -2089,7 +2094,7 @@ class ConceptIndexerView extends ItemView {
 		const candidates =
 			await this.plugin.getExistingMasterPageCandidates();
 		const list = container.createDiv();
-		list.style.marginBottom = "8px";
+		list.addClass("concept-indexer-cross-scope-list");
 
 		if (candidates.length === 0) {
 			list.createEl("p", {
@@ -2109,13 +2114,11 @@ class ConceptIndexerView extends ItemView {
 			const heading = list.createEl("strong", {
 				text: scope || this.plugin.t("allVault")
 			});
-			heading.style.display = "block";
-			heading.style.margin = "6px 0 2px 0";
+			heading.addClass("concept-indexer-cross-scope-heading");
 
 			for (const candidate of group) {
 				const row = list.createEl("label");
-				row.style.display = "block";
-				row.style.margin = "4px 0 4px 12px";
+				row.addClass("concept-indexer-cross-scope-row");
 
 				const checkbox = row.createEl("input", {
 					type: "checkbox"
@@ -2158,7 +2161,9 @@ class ConceptIndexerView extends ItemView {
 
 					this.crossReferencePlan = null;
 					this.crossReferenceError = "";
-					this.render();
+					this.render().catch((error) => {
+						console.error("Failed to render Concept Indexer view", error);
+					});
 				});
 			}
 		}
@@ -2168,9 +2173,7 @@ class ConceptIndexerView extends ItemView {
 		container: HTMLElement
 	) {
 		const controls = container.createDiv();
-		controls.style.display = "flex";
-		controls.style.gap = "6px";
-		controls.style.margin = "6px 0 8px 0";
+		controls.addClass("concept-indexer-cross-controls");
 
 		const searchButton = controls.createEl("button", {
 			text: this.plugin.t("searchCrossReferences")
@@ -2179,7 +2182,7 @@ class ConceptIndexerView extends ItemView {
 		searchButton.disabled =
 			this.crossSelectedPaths.size < 2 ||
 			this.crossReferenceSearching;
-		searchButton.style.flex = "1";
+		searchButton.addClass("concept-indexer-flex-fill");
 		searchButton.addEventListener("click", () => {
 			void this.searchCrossReferences();
 		});
@@ -2192,13 +2195,13 @@ class ConceptIndexerView extends ItemView {
 			(this.crossReferencePlan.documentCount === 0 &&
 				this.crossReferencePlan.blockCount === 0) ||
 			this.crossReferenceSearching;
-		generateButton.style.flex = "1";
+		generateButton.addClass("concept-indexer-flex-fill");
 		generateButton.addEventListener("click", () => {
 			void this.generateCrossReferences();
 		});
 
 		const results = container.createDiv();
-		results.style.margin = "8px 0";
+		results.addClass("concept-indexer-cross-results");
 
 		if (this.crossReferenceSearching) {
 			results.createEl("p", {
@@ -2247,7 +2250,7 @@ class ConceptIndexerView extends ItemView {
 		) => {
 			results.createEl("strong", { text: title });
 			const list = results.createEl("ul");
-			list.style.margin = "2px 0 8px 18px";
+			list.addClass("concept-indexer-cross-result-list");
 
 			for (const item of items) {
 				const row = list.createEl("li");
@@ -2286,13 +2289,10 @@ class ConceptIndexerView extends ItemView {
 		this.processingProgressLabel = null;
 		this.processingProgressBar = null;
 		this.processingProgressFile = null;
-		container.style.padding = "8px 10px";
+		container.addClass("concept-indexer-view-container");
 
 		const header = container.createDiv();
-		header.style.display = "flex";
-		header.style.alignItems = "center";
-		header.style.gap = "8px";
-		header.style.marginBottom = "8px";
+		header.addClass("concept-indexer-header");
 
 		const logo = header.createEl("img", {
 			attr: {
@@ -2300,21 +2300,15 @@ class ConceptIndexerView extends ItemView {
 				alt: this.plugin.t("title")
 			}
 		});
-		logo.style.display = "block";
-		logo.style.flex = "1";
-		logo.style.minWidth = "0";
-		logo.style.width = "100%";
-		logo.style.height = "auto";
+		logo.addClass("concept-indexer-logo");
 
 		const modeRow = container.createDiv();
-		modeRow.style.display = "flex";
-		modeRow.style.gap = "8px";
-		modeRow.style.marginBottom = "10px";
+		modeRow.addClass("concept-indexer-mode-row");
 
 		const indexModeButton = modeRow.createEl("button", {
 			text: this.plugin.t("indexMode")
 		});
-		indexModeButton.style.flex = "1";
+		indexModeButton.addClass("concept-indexer-flex-fill");
 		if (!this.crossReferenceMode) {
 			indexModeButton.addClass("mod-cta");
 		}
@@ -2327,7 +2321,7 @@ class ConceptIndexerView extends ItemView {
 		const crossModeButton = modeRow.createEl("button", {
 			text: this.plugin.t("crossReferences")
 		});
-		crossModeButton.style.flex = "1";
+		crossModeButton.addClass("concept-indexer-flex-fill");
 		if (this.crossReferenceMode) {
 			crossModeButton.addClass("mod-cta");
 		}
@@ -2343,7 +2337,7 @@ class ConceptIndexerView extends ItemView {
 			}
 		});
 		settingsButton.title = this.plugin.t("settingsTitle");
-		settingsButton.style.flex = "0 0 auto";
+		settingsButton.addClass("concept-indexer-settings-button");
 		setIcon(settingsButton, "settings");
 		settingsButton.addEventListener("click", () => {
 			this.plugin.openSettings();
@@ -2358,18 +2352,14 @@ class ConceptIndexerView extends ItemView {
 		let conceptInput = this.concept;
 
 		const conceptRow = container.createDiv();
-		conceptRow.style.display = "flex";
-		conceptRow.style.gap = "6px";
-		conceptRow.style.alignItems = "center";
-		conceptRow.style.marginBottom = "8px";
+		conceptRow.addClass("concept-indexer-concept-row");
 
 		const input = conceptRow.createEl("input", {
 			type: "text",
 			placeholder: this.plugin.t("exampleConcept")
 		});
 		input.value = this.concept;
-		input.style.flex = "1";
-		input.style.minWidth = "0";
+		input.addClass("concept-indexer-flex-input");
 
 		input.addEventListener("input", () => {
 			conceptInput = input.value.trim();
@@ -2403,7 +2393,9 @@ class ConceptIndexerView extends ItemView {
 			this.concept = selected;
 			this.groups = [];
 			this.persistUiState();
-			this.render();
+			this.render().catch((error) => {
+				console.error("Failed to render Concept Indexer view", error);
+			});
 		});
 
 		const searchButton = conceptRow.createEl("button", {
@@ -2423,8 +2415,7 @@ class ConceptIndexerView extends ItemView {
 
 		if (this.isSearching) {
 			const box = container.createDiv();
-			box.style.marginBottom = "8px";
-			box.style.fontSize = "0.9em";
+			box.addClass("concept-indexer-search-progress");
 
 			this.searchProgressLabel = box.createSpan({
 				text:
@@ -2436,19 +2427,12 @@ class ConceptIndexerView extends ItemView {
 
 			const searchProgress = box.createEl("progress");
 			this.searchProgressBar = searchProgress;
-			searchProgress.style.width = "calc(100% + 20px)";
-			searchProgress.style.height = "14px";
-			searchProgress.style.display = "block";
-			searchProgress.style.marginTop = "4px";
-			searchProgress.style.marginLeft = "-10px";
+			searchProgress.addClass("concept-indexer-progress-bar");
 			this.updateSearchProgressDisplay();
 		}
 
 		const scopeHeader = container.createDiv();
-		scopeHeader.style.display = "flex";
-		scopeHeader.style.alignItems = "center";
-		scopeHeader.style.justifyContent = "space-between";
-		scopeHeader.style.margin = "4px 0";
+		scopeHeader.addClass("concept-indexer-scope-header");
 
 		scopeHeader.createEl("strong", {
 			text: this.plugin.t("scope")
@@ -2457,7 +2441,7 @@ class ConceptIndexerView extends ItemView {
 		const scopeToggle = scopeHeader.createEl("button", {
 			text: this.scopeCollapsed ? "▸" : "▾"
 		});
-		scopeToggle.style.padding = "2px 8px";
+		scopeToggle.addClass("concept-indexer-scope-toggle");
 		scopeToggle.title = this.plugin.t("collapseExpandScope");
 
 		scopeToggle.addEventListener("click", () => {
@@ -2465,17 +2449,16 @@ class ConceptIndexerView extends ItemView {
 				!this.scopeCollapsed;
 
 			this.persistUiState();
-			this.render();
+			this.render().catch((error) => {
+				console.error("Failed to render Concept Indexer view", error);
+			});
 		});
 
 		if (!this.scopeCollapsed) {
 			const allVaultRow =
 				container.createDiv();
 
-			allVaultRow.style.display = "flex";
-			allVaultRow.style.alignItems = "center";
-			allVaultRow.style.gap = "6px";
-			allVaultRow.style.margin = "2px 0 4px 0";
+			allVaultRow.addClass("concept-indexer-all-vault-row");
 
 			const allVaultCheckbox =
 				allVaultRow.createEl("input", {
@@ -2497,7 +2480,9 @@ class ConceptIndexerView extends ItemView {
 
 					this.groups = [];
 					this.persistUiState();
-					this.render();
+					this.render().catch((error) => {
+						console.error("Failed to render Concept Indexer view", error);
+					});
 				}
 			);
 
@@ -2509,8 +2494,6 @@ class ConceptIndexerView extends ItemView {
 				container.createDiv({
 					cls: "concept-indexer-folder-tree"
 				});
-
-			folderTree.style.marginBottom = "6px";
 
 			this.renderFolderTree(
 				folderTree,
@@ -2524,11 +2507,7 @@ class ConceptIndexerView extends ItemView {
 				const modeRow =
 					container.createDiv();
 
-				modeRow.style.display = "flex";
-				modeRow.style.alignItems = "center";
-				modeRow.style.gap = "12px";
-				modeRow.style.margin = "4px 0 8px 0";
-				modeRow.style.fontSize = "0.9em";
+				modeRow.addClass("concept-indexer-processing-mode-row");
 
 				modeRow.createSpan({
 					text: `${this.plugin.t("processing")}:`
@@ -2557,7 +2536,9 @@ class ConceptIndexerView extends ItemView {
 
 							this.groups = [];
 							this.persistUiState();
-							this.render();
+							this.render().catch((error) => {
+								console.error("Failed to render Concept Indexer view", error);
+							});
 						}
 					}
 				);
@@ -2589,7 +2570,9 @@ class ConceptIndexerView extends ItemView {
 
 							this.groups = [];
 							this.persistUiState();
-							this.render();
+							this.render().catch((error) => {
+								console.error("Failed to render Concept Indexer view", error);
+							});
 						}
 					}
 				);
@@ -2606,17 +2589,12 @@ class ConceptIndexerView extends ItemView {
 			optionsBlock.createEl("strong", {
 				text: this.plugin.t("options")
 			});
-		optionsHeader.style.display = "block";
-		optionsHeader.style.margin = "6px 0 4px 0";
+		optionsHeader.addClass("concept-indexer-options-heading");
 
 		const optionsRow =
 			optionsBlock.createDiv();
 
-		optionsRow.style.display = "flex";
-		optionsRow.style.flexWrap = "wrap";
-		optionsRow.style.gap = "10px";
-		optionsRow.style.marginBottom = "8px";
-		optionsRow.style.fontSize = "0.9em";
+		optionsRow.addClass("concept-indexer-options-row");
 
 		const addOption = (
 			labelText: string,
@@ -2698,8 +2676,7 @@ class ConceptIndexerView extends ItemView {
 
 		if (this.isProcessing) {
 			const box = container.createDiv();
-			box.style.margin = "6px 0 8px 0";
-			box.style.fontSize = "0.9em";
+			box.addClass("concept-indexer-processing-progress");
 
 			this.processingProgressLabel = box.createSpan({
 				text:
@@ -2711,16 +2688,9 @@ class ConceptIndexerView extends ItemView {
 
 			const processingProgress = box.createEl("progress");
 			this.processingProgressBar = processingProgress;
-			processingProgress.style.width = "calc(100% + 20px)";
-			processingProgress.style.height = "14px";
-			processingProgress.style.display = "block";
-			processingProgress.style.marginTop = "4px";
-			processingProgress.style.marginLeft = "-10px";
+			processingProgress.addClass("concept-indexer-progress-bar");
 			this.processingProgressFile = box.createDiv();
-			this.processingProgressFile.style.marginTop = "4px";
-			this.processingProgressFile.style.overflow = "hidden";
-			this.processingProgressFile.style.textOverflow = "ellipsis";
-			this.processingProgressFile.style.whiteSpace = "nowrap";
+			this.processingProgressFile.addClass("concept-indexer-progress-file");
 			this.updateProcessingProgressDisplay();
 		}
 
@@ -2728,7 +2698,7 @@ class ConceptIndexerView extends ItemView {
 			const topProcessRow =
 				container.createDiv();
 
-			topProcessRow.style.marginBottom = "8px";
+			topProcessRow.addClass("concept-indexer-top-process-row");
 
 			const button =
 				topProcessRow.createEl("button", {
@@ -2738,7 +2708,7 @@ class ConceptIndexerView extends ItemView {
 				});
 
 			button.addClass("mod-cta");
-			button.style.width = "100%";
+			button.addClass("concept-indexer-full-width");
 			button.disabled =
 				this.isProcessing ||
 				this.isSearching;
@@ -2760,16 +2730,14 @@ class ConceptIndexerView extends ItemView {
 			const accessRow =
 				container.createDiv();
 
-			accessRow.style.display = "flex";
-			accessRow.style.gap = "6px";
-			accessRow.style.marginBottom = "8px";
+			accessRow.addClass("concept-indexer-access-row");
 
 			const masterButton =
 				accessRow.createEl("button", {
 					text: this.plugin.t("openMaster")
 				});
 
-			masterButton.style.flex = "1";
+			masterButton.addClass("concept-indexer-flex-fill");
 
 			masterButton.addEventListener(
 				"click",
@@ -2787,7 +2755,7 @@ class ConceptIndexerView extends ItemView {
 					text: this.plugin.t("openIndex")
 				});
 
-			indexButton.style.flex = "1";
+			indexButton.addClass("concept-indexer-flex-fill");
 
 			indexButton.addEventListener(
 				"click",
@@ -2806,8 +2774,7 @@ class ConceptIndexerView extends ItemView {
 					text: this.plugin.t("ready")
 				});
 
-			ready.style.margin = "6px 0";
-			ready.style.opacity = "0.8";
+			ready.addClass("concept-indexer-ready");
 			return;
 		}
 
@@ -2836,8 +2803,7 @@ class ConceptIndexerView extends ItemView {
 		const resultHeader =
 			container.createDiv();
 
-		resultHeader.style.margin =
-			"6px 0 4px 0";
+		resultHeader.addClass("concept-indexer-result-header");
 
 		resultHeader.createEl("strong", {
 			text: this.concept
@@ -2847,7 +2813,7 @@ class ConceptIndexerView extends ItemView {
 			text:
 				`${totalNotes} ${this.plugin.t("notes")} · ` +
 				`${totalOccurrences} ${this.plugin.t("occurrences")}`
-		}).style.fontSize = "0.9em";
+		}).addClass("concept-indexer-result-summary");
 
 		for (const group of this.groups) {
 			if (
@@ -2871,12 +2837,7 @@ class ConceptIndexerView extends ItemView {
 						`${groupOccurrences} ${this.plugin.t("occurrences")}`
 					});
 
-				groupTitle.style.fontWeight =
-					"600";
-				groupTitle.style.margin =
-					"6px 0 2px 0";
-				groupTitle.style.fontSize =
-					"0.9em";
+				groupTitle.addClass("concept-indexer-group-title");
 			}
 
 			if (group.results.length === 0) {
@@ -2885,24 +2846,20 @@ class ConceptIndexerView extends ItemView {
 						text: this.plugin.t("noMatches")
 					});
 
-				empty.style.margin = "4px 0";
+				empty.addClass("concept-indexer-empty-results");
 				continue;
 			}
 
 			const list =
 				container.createEl("ul");
 
-			list.style.margin = "2px 0 6px 0";
-			list.style.paddingLeft = "18px";
+			list.addClass("concept-indexer-result-list");
 
 			for (const result of group.results) {
 				const item =
 					list.createEl("li");
 
-				item.style.margin =
-					"1px 0";
-				item.style.lineHeight =
-					"1.25";
+				item.addClass("concept-indexer-result-item");
 
 				const link =
 					item.createEl("a", {
@@ -2933,8 +2890,7 @@ class ConceptIndexerView extends ItemView {
 		const bottomProcessRow =
 			container.createDiv();
 
-		bottomProcessRow.style.marginTop =
-			"8px";
+		bottomProcessRow.addClass("concept-indexer-bottom-process-row");
 
 		const bottomButton =
 			bottomProcessRow.createEl(
@@ -2947,7 +2903,7 @@ class ConceptIndexerView extends ItemView {
 			);
 
 		bottomButton.addClass("mod-cta");
-		bottomButton.style.width = "100%";
+		bottomButton.addClass("concept-indexer-full-width");
 		bottomButton.disabled =
 			this.isProcessing ||
 			this.isSearching;
@@ -3023,10 +2979,7 @@ class CleanupConfirmModal extends Modal {
 		});
 
 		const buttons = contentEl.createDiv();
-		buttons.style.display = "flex";
-		buttons.style.justifyContent = "flex-end";
-		buttons.style.gap = "8px";
-		buttons.style.marginTop = "16px";
+		buttons.addClass("concept-indexer-modal-buttons");
 
 		buttons.createEl("button", {
 			text: this.plugin.t("cancel")
@@ -3064,10 +3017,7 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 				alt: this.plugin.t("settingsTitle")
 			}
 		});
-		logo.style.display = "block";
-		logo.style.width = "100%";
-		logo.style.height = "auto";
-		logo.style.margin = "0 0 8px 0";
+		logo.addClass("concept-indexer-settings-logo");
 
 		const settings =
 			this.plugin.getSettings();
@@ -3209,13 +3159,15 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 				area.inputEl.rows = 6;
 			});
 
-		const maintenanceHeading = containerEl.createEl("h3", {
-			text: this.plugin.t("maintenance")
-		});
-		maintenanceHeading.style.marginTop = "24px";
+		const maintenanceHeading = new Setting(containerEl)
+			.setName(this.plugin.t("maintenance"))
+			.setHeading();
+		maintenanceHeading.settingEl.addClass(
+			"concept-indexer-settings-section-heading"
+		);
 
 		const analysisReport = containerEl.createDiv();
-		analysisReport.style.marginTop = "8px";
+		analysisReport.addClass("concept-indexer-settings-report");
 
 		new Setting(containerEl)
 			.setName(this.plugin.t("changeAnalysis"))
@@ -3240,7 +3192,7 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 							for (const master of analysis.masters) {
 								const section =
 									analysisReport.createDiv();
-								section.style.marginBottom = "14px";
+								section.addClass("concept-indexer-analysis-section");
 
 								section.createEl("strong", {
 									text:
@@ -3251,7 +3203,7 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 								});
 
 								const list = section.createEl("ul");
-								list.style.margin = "4px 0 0 18px";
+								list.addClass("concept-indexer-analysis-list");
 								const addLine = (text: string) => {
 									list.createEl("li", { text });
 								};
@@ -3287,7 +3239,7 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 									analysisReport.createEl("strong", {
 										text: this.plugin.t("sharedReferences")
 									});
-								heading.style.display = "block";
+								heading.addClass("concept-indexer-block-heading");
 
 								const list = analysisReport.createEl("ul");
 								for (const entry of analysis.sharedEntries) {
@@ -3310,7 +3262,7 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 
 		let cleanupSelect: HTMLSelectElement | null = null;
 		const cleanupReport = containerEl.createDiv();
-		cleanupReport.style.marginTop = "8px";
+		cleanupReport.addClass("concept-indexer-settings-report");
 
 		new Setting(containerEl)
 			.setName(this.plugin.t("cleanupPreview"))
@@ -3501,10 +3453,12 @@ class ConceptIndexerSettingTab extends PluginSettingTab {
 				});
 			});
 
-		const documentationHeading = containerEl.createEl("h3", {
-			text: this.plugin.t("documentation")
-		});
-		documentationHeading.style.marginTop = "24px";
+		const documentationHeading = new Setting(containerEl)
+			.setName(this.plugin.t("documentation"))
+			.setHeading();
+		documentationHeading.settingEl.addClass(
+			"concept-indexer-settings-section-heading"
+		);
 
 		new Setting(containerEl)
 			.setName(this.plugin.t("documentation"))
@@ -4328,7 +4282,7 @@ export default class ConceptIndexerPlugin extends Plugin {
 			active: true
 		});
 
-		this.app.workspace.revealLeaf(leaf);
+		await this.app.workspace.revealLeaf(leaf);
 	}
 
 	private getOrCreateRightLeaf(): WorkspaceLeaf {
