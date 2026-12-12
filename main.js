@@ -3776,8 +3776,7 @@ ${lines.join("\n") || "_No concepts indexed._"}
     return `[[${withoutExtension}|${displayText}]]`;
   }
   replaceConceptSafely(text, concept, wikilink) {
-    const escaped = this.escapeRegex(concept);
-    const regex = new RegExp(escaped, "gi");
+    const regex = this.createConceptRegex(concept);
     const lines = text.split("\n");
     const protectedContent = this.getProtectedContent(lines);
     let count = 0;
@@ -4389,8 +4388,7 @@ ${linkLine}
     var _a, _b;
     const original = await this.app.vault.read(file);
     const lines = original.split("\n");
-    const escapedConcept = this.escapeRegex(concept);
-    const conceptRegex = new RegExp(escapedConcept, "gi");
+    const conceptRegex = this.createConceptRegex(concept);
     const protectedContent = this.getProtectedContent(lines);
     let changed = false;
     const changeEntries = [];
@@ -4609,13 +4607,17 @@ ${linkLine}
       "\\$&"
     );
   }
+  createConceptRegex(concept) {
+    const escapedConcept = this.escapeRegex(concept);
+    const conceptBoundary = "[\\p{L}\\p{M}\\p{N}_]";
+    return new RegExp(
+      `(?<!${conceptBoundary})${escapedConcept}(?!${conceptBoundary})`,
+      "giu"
+    );
+  }
   countOccurrences(text, concept) {
     var _a, _b;
-    const escapedConcept = this.escapeRegex(concept);
-    const regex = new RegExp(
-      escapedConcept,
-      "gi"
-    );
+    const regex = this.createConceptRegex(concept);
     const lines = text.split("\n");
     const protectedContent = this.getProtectedContent(lines);
     let count = 0;

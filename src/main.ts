@@ -5118,11 +5118,8 @@ export default class ConceptIndexerPlugin extends Plugin {
 		count: number;
 		changes: string[];
 	} {
-		const escaped =
-			this.escapeRegex(concept);
-
 		const regex =
-			new RegExp(escaped, "gi");
+			this.createConceptRegex(concept);
 
 		const lines = text.split("\n");
 		const protectedContent =
@@ -6052,10 +6049,8 @@ export default class ConceptIndexerPlugin extends Plugin {
 			await this.app.vault.read(file);
 
 		const lines = original.split("\n");
-		const escapedConcept =
-			this.escapeRegex(concept);
 		const conceptRegex =
-			new RegExp(escapedConcept, "gi");
+			this.createConceptRegex(concept);
 		const protectedContent =
 			this.getProtectedContent(lines);
 		let changed = false;
@@ -6447,17 +6442,27 @@ export default class ConceptIndexerPlugin extends Plugin {
 		);
 	}
 
+	private createConceptRegex(
+		concept: string
+	): RegExp {
+		const escapedConcept =
+			this.escapeRegex(concept);
+		const conceptBoundary =
+			"[\\p{L}\\p{M}\\p{N}_]";
+
+		return new RegExp(
+			`(?<!${conceptBoundary})${escapedConcept}` +
+			`(?!${conceptBoundary})`,
+			"giu"
+		);
+	}
+
 	private countOccurrences(
 		text: string,
 		concept: string
 	): number {
-		const escapedConcept =
-			this.escapeRegex(concept);
-
-		const regex = new RegExp(
-			escapedConcept,
-			"gi"
-		);
+		const regex =
+			this.createConceptRegex(concept);
 		const lines = text.split("\n");
 		const protectedContent =
 			this.getProtectedContent(lines);

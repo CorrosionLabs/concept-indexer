@@ -10,6 +10,13 @@ Concept Indexer searches for a concept across your Markdown vault, creates wikil
 
 ## Recent Bug Fixes
 
+### Whole-Word Matching (v2.1.5)
+
+- Fixed an issue where concepts were matched inside other words.
+- Search, wikilink generation, and reference generation now respect Unicode word boundaries.
+- Matching remains case-insensitive and supports punctuation and Markdown formatting.
+- Previously generated incorrect links are not automatically corrected.
+
 ### Cross-Reference Analysis
 
 - Fixed an issue where master pages with ` + ` in their filenames were excluded from cross-reference analysis, including indexes created from multiple folders.
@@ -173,7 +180,6 @@ Concept Indexer can also help prepare your vault for later AI-assisted analysis.
 By creating master pages and global concept indexes, it groups references to the same topic in a predictable structure. This allows AI tools, local models, scripts, or external processing pipelines to work from curated thematic entry points instead of repeatedly scanning the entire vault.
 
 In large vaults, this can reduce the amount of content that needs to be processed and make topic-based analysis more efficient, focused, and reproducible.
-
 
 ## Settings
 
