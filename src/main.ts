@@ -56,6 +56,7 @@ const TRANSLATIONS = {
 		openMaster: "Open master page",
 		openIndex: "Open global index",
 		crossReferences: "Cross references",
+		mergeIndexes: "Merge indexes",
 		maintenance: "Maintenance",
 		analyzeChanges: "Analyze changes",
 		changeAnalysis: "Change analysis",
@@ -83,6 +84,20 @@ const TRANSLATIONS = {
 		conflict: "Conflict",
 		cleanupConflicts: "Conflicts",
 		crossReferencesTitle: "Cross references",
+		selectMergeIndexes: "Select master indexes",
+		mergePreview: "Preview merged index",
+		generateMergedIndex: "Generate merged index",
+		mergeName: "Merged index name",
+		mergeFolder: "Destination folder",
+		mergeNamePlaceholder: "Merged References",
+		mergeFolderPlaceholder: "Concept Indexer",
+		mergeAtLeastTwo: "Select at least two master indexes.",
+		mergeCreated: "Merged master index created",
+		mergeNoReferences: "No references found in the selected indexes.",
+		expandAll: "Expand all",
+		collapseAll: "Collapse all",
+		expandScope: "Expand scope",
+		collapseScope: "Collapse scope",
 		selectCrossReferences: "Select master pages",
 		selectAtLeastTwo: "Select at least two concepts.",
 		generateCrossReferences: "Generate cross-reference index",
@@ -185,6 +200,7 @@ const TRANSLATIONS = {
 		openMaster: "Abrir página maestra",
 		openIndex: "Abrir índice global",
 		crossReferences: "Referencias cruzadas",
+		mergeIndexes: "Fusionar índices",
 		maintenance: "Mantenimiento",
 		analyzeChanges: "Analizar cambios",
 		changeAnalysis: "Análisis de cambios",
@@ -212,6 +228,20 @@ const TRANSLATIONS = {
 		conflict: "Conflicto",
 		cleanupConflicts: "Conflictos",
 		crossReferencesTitle: "Referencias cruzadas",
+		selectMergeIndexes: "Seleccionar índices maestros",
+		mergePreview: "Previsualizar índice fusionado",
+		generateMergedIndex: "Generar índice fusionado",
+		mergeName: "Nombre del índice fusionado",
+		mergeFolder: "Carpeta de destino",
+		mergeNamePlaceholder: "Referencias fusionadas",
+		mergeFolderPlaceholder: "Indexador de conceptos",
+		mergeAtLeastTwo: "Selecciona al menos dos índices maestros.",
+		mergeCreated: "Índice maestro fusionado creado",
+		mergeNoReferences: "No se encontraron referencias en los índices seleccionados.",
+		expandAll: "Ampliar todo",
+		collapseAll: "Plegar todo",
+		expandScope: "Ampliar ámbito",
+		collapseScope: "Plegar ámbito",
 		selectCrossReferences: "Seleccionar páginas maestras",
 		selectAtLeastTwo: "Selecciona al menos dos conceptos.",
 		generateCrossReferences: "Generar índice de referencias cruzadas",
@@ -314,6 +344,7 @@ const TRANSLATIONS = {
 		openMaster: "Ouvrir la page maîtresse",
 		openIndex: "Ouvrir l’index global",
 		crossReferences: "Références croisées",
+		mergeIndexes: "Fusionner les index",
 		maintenance: "Maintenance",
 		analyzeChanges: "Analyser les changements",
 		changeAnalysis: "Analyse des changements",
@@ -341,6 +372,20 @@ const TRANSLATIONS = {
 		conflict: "Conflit",
 		cleanupConflicts: "Conflits",
 		crossReferencesTitle: "Références croisées",
+		selectMergeIndexes: "Sélectionner les index maîtres",
+		mergePreview: "Prévisualiser l’index fusionné",
+		generateMergedIndex: "Générer l’index fusionné",
+		mergeName: "Nom de l’index fusionné",
+		mergeFolder: "Dossier de destination",
+		mergeNamePlaceholder: "Références fusionnées",
+		mergeFolderPlaceholder: "Indexeur de concepts",
+		mergeAtLeastTwo: "Sélectionnez au moins deux index maîtres.",
+		mergeCreated: "Index maître fusionné créé",
+		mergeNoReferences: "Aucune référence trouvée dans les index sélectionnés.",
+		expandAll: "Tout développer",
+		collapseAll: "Tout réduire",
+		expandScope: "Développer la portée",
+		collapseScope: "Réduire la portée",
 		selectCrossReferences: "Sélectionner les pages maîtresses",
 		selectAtLeastTwo: "Sélectionnez au moins deux concepts.",
 		generateCrossReferences: "Générer l’index des références croisées",
@@ -443,6 +488,7 @@ const TRANSLATIONS = {
 		openMaster: "Abrir página mestra",
 		openIndex: "Abrir índice global",
 		crossReferences: "Referências cruzadas",
+		mergeIndexes: "Mesclar índices",
 		maintenance: "Manutenção",
 		analyzeChanges: "Analisar alterações",
 		changeAnalysis: "Análise de alterações",
@@ -470,6 +516,20 @@ const TRANSLATIONS = {
 		conflict: "Conflito",
 		cleanupConflicts: "Conflitos",
 		crossReferencesTitle: "Referências cruzadas",
+		selectMergeIndexes: "Selecionar índices mestres",
+		mergePreview: "Pré-visualizar índice mesclado",
+		generateMergedIndex: "Gerar índice mesclado",
+		mergeName: "Nome do índice mesclado",
+		mergeFolder: "Pasta de destino",
+		mergeNamePlaceholder: "Referências mescladas",
+		mergeFolderPlaceholder: "Indexador de conceitos",
+		mergeAtLeastTwo: "Selecione pelo menos dois índices mestres.",
+		mergeCreated: "Índice mestre mesclado criado",
+		mergeNoReferences: "Nenhuma referência encontrada nos índices selecionados.",
+		expandAll: "Expandir tudo",
+		collapseAll: "Recolher tudo",
+		expandScope: "Expandir escopo",
+		collapseScope: "Recolher escopo",
 		selectCrossReferences: "Selecionar páginas mestras",
 		selectAtLeastTwo: "Selecione pelo menos dois conceitos.",
 		generateCrossReferences: "Gerar índice de referências cruzadas",
@@ -572,6 +632,7 @@ const TRANSLATIONS = {
 		openMaster: "Masterseite öffnen",
 		openIndex: "Globalen Index öffnen",
 		crossReferences: "Querverweise",
+		mergeIndexes: "Indizes zusammenführen",
 		maintenance: "Wartung",
 		analyzeChanges: "Änderungen analysieren",
 		changeAnalysis: "Änderungsanalyse",
@@ -599,6 +660,20 @@ const TRANSLATIONS = {
 		conflict: "Konflikt",
 		cleanupConflicts: "Konflikte",
 		crossReferencesTitle: "Querverweise",
+		selectMergeIndexes: "Masterindizes auswählen",
+		mergePreview: "Zusammengeführten Index anzeigen",
+		generateMergedIndex: "Zusammengeführten Index erstellen",
+		mergeName: "Name des zusammengeführten Index",
+		mergeFolder: "Zielordner",
+		mergeNamePlaceholder: "Zusammengeführte Referenzen",
+		mergeFolderPlaceholder: "Konzept-Indexer",
+		mergeAtLeastTwo: "Wählen Sie mindestens zwei Masterindizes aus.",
+		mergeCreated: "Zusammengeführter Masterindex erstellt",
+		mergeNoReferences: "Keine Referenzen in den ausgewählten Indizes gefunden.",
+		expandAll: "Alle ausklappen",
+		collapseAll: "Alle einklappen",
+		expandScope: "Bereich ausklappen",
+		collapseScope: "Bereich einklappen",
 		selectCrossReferences: "Masterseiten auswählen",
 		selectAtLeastTwo: "Wählen Sie mindestens zwei Konzepte aus.",
 		generateCrossReferences: "Querverweisindex erzeugen",
@@ -701,6 +776,7 @@ const TRANSLATIONS = {
 		openMaster: "Otwórz stronę główną",
 		openIndex: "Otwórz globalny indeks",
 		crossReferences: "Odnośniki krzyżowe",
+		mergeIndexes: "Scal indeksy",
 		maintenance: "Konserwacja",
 		analyzeChanges: "Analizuj zmiany",
 		changeAnalysis: "Analiza zmian",
@@ -728,6 +804,20 @@ const TRANSLATIONS = {
 		conflict: "Konflikt",
 		cleanupConflicts: "Konflikty",
 		crossReferencesTitle: "Odnośniki krzyżowe",
+		selectMergeIndexes: "Wybierz indeksy główne",
+		mergePreview: "Podgląd scalonego indeksu",
+		generateMergedIndex: "Utwórz scalony indeks",
+		mergeName: "Nazwa scalonego indeksu",
+		mergeFolder: "Folder docelowy",
+		mergeNamePlaceholder: "Scalone odnośniki",
+		mergeFolderPlaceholder: "Indeksator pojęć",
+		mergeAtLeastTwo: "Wybierz co najmniej dwa indeksy główne.",
+		mergeCreated: "Utworzono scalony indeks główny",
+		mergeNoReferences: "Nie znaleziono odnośników w wybranych indeksach.",
+		expandAll: "Rozwiń wszystko",
+		collapseAll: "Zwiń wszystko",
+		expandScope: "Rozwiń zakres",
+		collapseScope: "Zwiń zakres",
 		selectCrossReferences: "Wybierz strony główne",
 		selectAtLeastTwo: "Wybierz co najmniej dwa pojęcia.",
 		generateCrossReferences: "Utwórz indeks odnośników krzyżowych",
@@ -830,6 +920,7 @@ const TRANSLATIONS = {
 		openMaster: "マスターページを開く",
 		openIndex: "グローバルインデックスを開く",
 		crossReferences: "相互参照",
+		mergeIndexes: "インデックスを統合",
 		maintenance: "メンテナンス",
 		analyzeChanges: "変更を分析",
 		changeAnalysis: "変更分析",
@@ -857,6 +948,20 @@ const TRANSLATIONS = {
 		conflict: "競合",
 		cleanupConflicts: "競合",
 		crossReferencesTitle: "相互参照",
+		selectMergeIndexes: "マスターインデックスを選択",
+		mergePreview: "統合インデックスをプレビュー",
+		generateMergedIndex: "統合インデックスを生成",
+		mergeName: "統合インデックス名",
+		mergeFolder: "保存先フォルダー",
+		mergeNamePlaceholder: "統合された参照",
+		mergeFolderPlaceholder: "コンセプトインデクサー",
+		mergeAtLeastTwo: "2つ以上のマスターインデックスを選択してください。",
+		mergeCreated: "統合マスターインデックスを作成しました",
+		mergeNoReferences: "選択したインデックスに参照がありません。",
+		expandAll: "すべて展開",
+		collapseAll: "すべて折りたたむ",
+		expandScope: "対象範囲を展開",
+		collapseScope: "対象範囲を折りたたむ",
 		selectCrossReferences: "マスターページを選択",
 		selectAtLeastTwo: "2つ以上のコンセプトを選択してください。",
 		generateCrossReferences: "相互参照インデックスを生成",
@@ -959,6 +1064,7 @@ const TRANSLATIONS = {
 		openMaster: "打开主页面",
 		openIndex: "打开全局索引",
 		crossReferences: "交叉引用",
+		mergeIndexes: "合并索引",
 		maintenance: "维护",
 		analyzeChanges: "分析更改",
 		changeAnalysis: "更改分析",
@@ -986,6 +1092,20 @@ const TRANSLATIONS = {
 		conflict: "冲突",
 		cleanupConflicts: "冲突",
 		crossReferencesTitle: "交叉引用",
+		selectMergeIndexes: "选择主索引",
+		mergePreview: "预览合并索引",
+		generateMergedIndex: "生成合并索引",
+		mergeName: "合并索引名称",
+		mergeFolder: "目标文件夹",
+		mergeNamePlaceholder: "合并引用",
+		mergeFolderPlaceholder: "概念索引器",
+		mergeAtLeastTwo: "请至少选择两个主索引。",
+		mergeCreated: "合并主索引已创建",
+		mergeNoReferences: "所选索引中没有找到引用。",
+		expandAll: "展开全部",
+		collapseAll: "折叠全部",
+		expandScope: "展开范围",
+		collapseScope: "折叠范围",
 		selectCrossReferences: "选择主页面",
 		selectAtLeastTwo: "请至少选择两个概念。",
 		generateCrossReferences: "生成交叉引用索引",
@@ -1091,6 +1211,13 @@ type CrossReferencePlan = {
 	blockCount: number;
 	documents: Array<{ path: string; label: string }>;
 	blocks: Array<{ path: string; label: string }>;
+};
+
+type MergeMasterPlan = {
+	sections: string[];
+	content: string;
+	documentCount: number;
+	referenceCount: number;
 };
 
 type ProcessingMode = "together" | "separate";
@@ -1457,11 +1584,17 @@ class ConceptIndexerView extends ItemView {
 	private processingProgressFile: HTMLElement | null = null;
 
 	private crossReferenceMode = false;
+	private mergeIndexesMode = false;
 	private crossSelectedPaths = new Set<string>();
+	private mergeSelectedPaths = new Set<string>();
 	private crossSelectedScope = "";
 	private crossReferencePlan: CrossReferencePlan | null = null;
 	private crossReferenceSearching = false;
 	private crossReferenceError = "";
+	private crossReferenceCollapsedScopes = new Set<string>();
+	private mergeMasterPlan: MergeMasterPlan | null = null;
+	private mergeMasterName = "";
+	private mergeMasterFolder = "";
 
 	private scopeCollapsed = false;
 
@@ -1471,6 +1604,8 @@ class ConceptIndexerView extends ItemView {
 	) {
 		super(leaf);
 		this.plugin = plugin;
+		this.mergeMasterName = this.plugin.t("mergeNamePlaceholder");
+		this.mergeMasterFolder = this.plugin.getMasterFolderName();
 
 		const state = plugin.getUiState();
 
@@ -1871,10 +2006,11 @@ class ConceptIndexerView extends ItemView {
 	}
 
 	private toggleCrossReferenceMode() {
-		this.crossReferenceMode =
-			!this.crossReferenceMode;
+		const nextMode = !this.crossReferenceMode;
+		this.crossReferenceMode = nextMode;
+		this.mergeIndexesMode = false;
 
-		if (!this.crossReferenceMode) {
+		if (!nextMode) {
 			this.crossReferencePlan = null;
 			this.crossReferenceError = "";
 			this.crossReferenceSearching = false;
@@ -1883,6 +2019,68 @@ class ConceptIndexerView extends ItemView {
 		this.render().catch((error) => {
 			console.error("Failed to render Concept Indexer view", error);
 		});
+	}
+
+	private toggleMergeIndexesMode() {
+		const nextMode = !this.mergeIndexesMode;
+		this.mergeIndexesMode = nextMode;
+		this.crossReferenceMode = false;
+
+		if (!nextMode) {
+			this.mergeMasterPlan = null;
+		}
+
+		this.render().catch((error) => {
+			console.error("Failed to render Concept Indexer view", error);
+		});
+	}
+
+	private async previewMergedIndexes() {
+		if (this.mergeSelectedPaths.size < 2) {
+			new Notice(this.plugin.t("mergeAtLeastTwo"));
+			return;
+		}
+
+		try {
+			this.mergeMasterPlan =
+				await this.plugin.previewMergedMasterIndexes(
+					Array.from(this.mergeSelectedPaths)
+				);
+		} catch (error) {
+			new Notice(
+				`${this.plugin.t("mergeNoReferences")} ` +
+				`${error instanceof Error ? error.message : ""}`
+			);
+		}
+		await this.render();
+	}
+
+	private async generateMergedIndex() {
+		if (!this.mergeMasterPlan || this.mergeSelectedPaths.size < 2) {
+			return;
+		}
+
+		const name = this.mergeMasterName.trim();
+		const folder = this.mergeMasterFolder.trim().replace(/^\/|\/$/g, "");
+		if (!name || !folder) {
+			return;
+		}
+
+		try {
+			await this.plugin.generateMergedMasterIndex(
+				Array.from(this.mergeSelectedPaths),
+				name,
+				folder
+			);
+			new Notice(this.plugin.t("mergeCreated"));
+			this.mergeMasterPlan = null;
+		} catch (error) {
+			new Notice(
+				`${this.plugin.t("mergeNoReferences")} ` +
+				`${error instanceof Error ? error.message : ""}`
+			);
+		}
+		await this.render();
 	}
 
 	private async searchCrossReferences() {
@@ -2089,10 +2287,14 @@ class ConceptIndexerView extends ItemView {
 	}
 
 	private async renderCrossReferenceScope(
-		container: HTMLElement
+		container: HTMLElement,
+		allowDifferentScopes = false
 	) {
 		const candidates =
 			await this.plugin.getExistingMasterPageCandidates();
+		const selectedPaths = this.mergeIndexesMode
+			? this.mergeSelectedPaths
+			: this.crossSelectedPaths;
 		const list = container.createDiv();
 		list.addClass("concept-indexer-cross-scope-list");
 
@@ -2110,23 +2312,104 @@ class ConceptIndexerView extends ItemView {
 			grouped.set(candidate.scope, group);
 		}
 
+		const controls = container.createDiv();
+		controls.addClass("concept-indexer-cross-controls");
+
+		const expandAllButton = controls.createEl("button", {
+			text: this.plugin.t("expandAll")
+		});
+		expandAllButton.addClass("concept-indexer-flex-fill");
+		expandAllButton.addEventListener("click", () => {
+			this.crossReferenceCollapsedScopes.clear();
+			list.querySelectorAll<HTMLElement>(
+				".concept-indexer-cross-scope-group"
+			).forEach((group) => {
+				const rows = group.querySelector<HTMLElement>("div");
+				if (rows) {
+					rows.hidden = false;
+				}
+			});
+			list.querySelectorAll<HTMLElement>(
+				".concept-indexer-cross-scope-heading"
+			).forEach((heading) => {
+				this.setCrossReferenceScopeHeadingState(heading, false);
+			});
+		});
+
+		const collapseAllButton = controls.createEl("button", {
+			text: this.plugin.t("collapseAll")
+		});
+		collapseAllButton.addClass("concept-indexer-flex-fill");
+		collapseAllButton.addEventListener("click", () => {
+			for (const scope of grouped.keys()) {
+				this.crossReferenceCollapsedScopes.add(scope);
+			}
+			list.querySelectorAll<HTMLElement>(
+				".concept-indexer-cross-scope-group"
+			).forEach((group) => {
+				const rows = group.querySelector<HTMLElement>("div");
+				if (rows) {
+					rows.hidden = true;
+				}
+			});
+			list.querySelectorAll<HTMLElement>(
+				".concept-indexer-cross-scope-heading"
+			).forEach((heading) => {
+				this.setCrossReferenceScopeHeadingState(heading, true);
+			});
+		});
+		container.insertBefore(controls, list);
+
 		for (const [scope, group] of grouped) {
-			const heading = list.createEl("strong", {
-				text: scope || this.plugin.t("allVault")
+			const scopeGroup = list.createDiv();
+			scopeGroup.addClass("concept-indexer-cross-scope-group");
+			const heading = scopeGroup.createEl("button", {
+				attr: { type: "button" }
 			});
 			heading.addClass("concept-indexer-cross-scope-heading");
+			const collapsed =
+				this.crossReferenceCollapsedScopes.has(scope);
+			this.setCrossReferenceScopeHeadingState(
+				heading,
+				collapsed,
+				scope || this.plugin.t("allVault")
+			);
+			if (
+				group.some((candidate) =>
+					selectedPaths.has(candidate.file.path)
+				)
+			) {
+				heading.addClass("mod-cta");
+			}
+
+			const rows = scopeGroup.createDiv();
+			rows.hidden = collapsed;
+			heading.addEventListener("click", () => {
+				const nextCollapsed = !this.crossReferenceCollapsedScopes.has(scope);
+				if (nextCollapsed) {
+					this.crossReferenceCollapsedScopes.add(scope);
+				} else {
+					this.crossReferenceCollapsedScopes.delete(scope);
+				}
+				rows.hidden = nextCollapsed;
+				this.setCrossReferenceScopeHeadingState(
+					heading,
+					nextCollapsed
+				);
+			});
 
 			for (const candidate of group) {
-				const row = list.createEl("label");
+				const row = rows.createEl("label");
 				row.addClass("concept-indexer-cross-scope-row");
 
 				const checkbox = row.createEl("input", {
 					type: "checkbox"
 				});
-				checkbox.checked = this.crossSelectedPaths.has(
+				checkbox.checked = selectedPaths.has(
 					candidate.file.path
 				);
 				checkbox.disabled =
+					!allowDifferentScopes &&
 					this.crossSelectedScope !== "" &&
 					candidate.scope !== this.crossSelectedScope &&
 					!checkbox.checked;
@@ -2135,38 +2418,152 @@ class ConceptIndexerView extends ItemView {
 
 				checkbox.addEventListener("change", () => {
 					if (checkbox.checked) {
-						if (!this.crossSelectedScope) {
-							this.crossSelectedScope = candidate.scope;
+						if (!allowDifferentScopes) {
+							if (!this.crossSelectedScope) {
+								this.crossSelectedScope = candidate.scope;
+							}
+
+							if (
+								candidate.scope !== this.crossSelectedScope
+							) {
+								checkbox.checked = false;
+								return;
+							}
 						}
 
-						if (
-							candidate.scope !== this.crossSelectedScope
-						) {
-							checkbox.checked = false;
-							return;
-						}
-
-						this.crossSelectedPaths.add(
+						selectedPaths.add(
 							candidate.file.path
 						);
 					} else {
-						this.crossSelectedPaths.delete(
+						selectedPaths.delete(
 							candidate.file.path
 						);
 
-						if (this.crossSelectedPaths.size === 0) {
+						if (selectedPaths.size === 0) {
 							this.crossSelectedScope = "";
 						}
 					}
 
+					const groupHasSelection = group.some((groupCandidate) =>
+						selectedPaths.has(
+							groupCandidate.file.path
+						)
+					);
+					heading.toggleClass(
+						"mod-cta",
+						groupHasSelection
+					);
+
 					this.crossReferencePlan = null;
 					this.crossReferenceError = "";
+					this.mergeMasterPlan = null;
 					this.render().catch((error) => {
 						console.error("Failed to render Concept Indexer view", error);
 					});
 				});
 			}
 		}
+	}
+
+	private setCrossReferenceScopeHeadingState(
+		heading: HTMLElement,
+		collapsed: boolean,
+		label?: string
+	) {
+		const scopeLabel =
+			label ?? heading.textContent?.replace(/^[▸▾] /, "") ?? "";
+		heading.textContent =
+			`${collapsed ? "▸" : "▾"} ${scopeLabel}`;
+		heading.setAttribute(
+			"aria-expanded",
+			String(!collapsed)
+		);
+		heading.setAttribute(
+			"aria-label",
+			`${collapsed ? this.plugin.t("expandScope") : this.plugin.t("collapseScope")}: ${scopeLabel}`
+		);
+	}
+
+	private renderMergedIndexResults(
+		container: HTMLElement
+	) {
+		const nameSetting = new Setting(container)
+			.setName(this.plugin.t("mergeName"))
+			.addText((text) => {
+				text.setPlaceholder(
+					this.plugin.t("mergeNamePlaceholder")
+				)
+					.setValue(this.mergeMasterName)
+					.onChange((value) => {
+						this.mergeMasterName = value;
+					});
+			});
+		nameSetting.settingEl.addClass(
+			"concept-indexer-master-page-setting"
+		);
+
+		const folderSetting = new Setting(container)
+			.setName(this.plugin.t("mergeFolder"))
+			.addText((text) => {
+				text.setPlaceholder(
+					this.plugin.t("mergeFolderPlaceholder")
+				)
+					.setValue(this.mergeMasterFolder)
+					.onChange((value) => {
+						this.mergeMasterFolder = value;
+					});
+			});
+		folderSetting.settingEl.addClass(
+			"concept-indexer-master-page-setting"
+		);
+
+		const controls = container.createDiv();
+		controls.addClass("concept-indexer-cross-controls");
+		const previewButton = controls.createEl("button", {
+			text: this.plugin.t("mergePreview")
+		});
+		previewButton.addClass("concept-indexer-flex-fill");
+		previewButton.disabled = this.mergeSelectedPaths.size < 2;
+		previewButton.addEventListener("click", () => {
+			void this.previewMergedIndexes();
+		});
+
+		const generateButton = controls.createEl("button", {
+			text: this.plugin.t("generateMergedIndex")
+		});
+		generateButton.addClass("concept-indexer-flex-fill");
+		generateButton.disabled =
+			!this.mergeMasterPlan ||
+			this.mergeSelectedPaths.size < 2;
+		generateButton.addEventListener("click", () => {
+			void this.generateMergedIndex();
+		});
+
+		const results = container.createDiv();
+		results.addClass("concept-indexer-cross-results");
+		const plan = this.mergeMasterPlan;
+		if (!plan) {
+			return;
+		}
+
+		results.createEl("p", {
+			text: `${this.plugin.t("documentsRelated")}: ${plan.documentCount}`
+		});
+		results.createEl("p", {
+			text: `${this.plugin.t("occurrencesFound")}: ${plan.referenceCount}`
+		});
+		if (plan.documentCount === 0) {
+			results.createEl("p", {
+				text: this.plugin.t("mergeNoReferences")
+			});
+			return;
+		}
+
+		const previewContent = plan.content.replace(
+			/^# .*$/m,
+			`# ${this.mergeMasterName.trim() || this.plugin.t("mergeNamePlaceholder")}`
+		);
+		results.createEl("pre", { text: previewContent });
 	}
 
 	private renderCrossReferenceResults(
@@ -2309,12 +2706,14 @@ class ConceptIndexerView extends ItemView {
 			text: this.plugin.t("indexMode")
 		});
 		indexModeButton.addClass("concept-indexer-flex-fill");
-		if (!this.crossReferenceMode) {
+		if (!this.crossReferenceMode && !this.mergeIndexesMode) {
 			indexModeButton.addClass("mod-cta");
 		}
 		indexModeButton.addEventListener("click", () => {
 			if (this.crossReferenceMode) {
 				this.toggleCrossReferenceMode();
+			} else if (this.mergeIndexesMode) {
+				this.toggleMergeIndexesMode();
 			}
 		});
 
@@ -2328,6 +2727,19 @@ class ConceptIndexerView extends ItemView {
 		crossModeButton.addEventListener("click", () => {
 			if (!this.crossReferenceMode) {
 				this.toggleCrossReferenceMode();
+			}
+		});
+
+		const mergeModeButton = modeRow.createEl("button", {
+			text: this.plugin.t("mergeIndexes")
+		});
+		mergeModeButton.addClass("concept-indexer-flex-fill");
+		if (this.mergeIndexesMode) {
+			mergeModeButton.addClass("mod-cta");
+		}
+		mergeModeButton.addEventListener("click", () => {
+			if (!this.mergeIndexesMode) {
+				this.toggleMergeIndexesMode();
 			}
 		});
 
@@ -2346,6 +2758,12 @@ class ConceptIndexerView extends ItemView {
 		if (this.crossReferenceMode) {
 			await this.renderCrossReferenceScope(container);
 			this.renderCrossReferenceResults(container);
+			return;
+		}
+
+		if (this.mergeIndexesMode) {
+			await this.renderCrossReferenceScope(container, true);
+			this.renderMergedIndexResults(container);
 			return;
 		}
 
@@ -4384,6 +4802,101 @@ export default class ConceptIndexerPlugin extends Plugin {
 		return this.calculateCrossReferencePlan(masterPaths);
 	}
 
+	async previewMergedMasterIndexes(
+		masterPaths: string[]
+	): Promise<MergeMasterPlan> {
+		const files = masterPaths
+			.map((path) => this.app.vault.getAbstractFileByPath(path))
+			.filter((file): file is TFile => file instanceof TFile);
+
+		if (files.length < 2) {
+			throw new Error(this.t("mergeAtLeastTwo"));
+		}
+
+		const mergedByKey = new Map<string, string>();
+		for (const file of files) {
+			const content = await this.app.vault.read(file);
+			const referencesContent =
+				content.split(/^## Cross references[ \t]*$/m)[0];
+			const sections = this.mergeMasterSections(
+				"",
+				this.extractMasterSections(referencesContent)
+			);
+
+			for (const section of sections) {
+				const key = this.getMasterSectionKey(section);
+				if (!key) {
+					continue;
+				}
+
+				const existingSection = mergedByKey.get(key);
+				mergedByKey.set(
+					key,
+					existingSection
+						? this.mergeMasterSection(existingSection, section)
+						: section
+				);
+			}
+		}
+
+		const sections = Array.from(mergedByKey.values());
+		const referenceCount = sections.reduce(
+			(total, section) =>
+				total +
+				section.split("\n").filter((line) =>
+					/^[-*]\s+\[\[/.test(line)
+				).length,
+			0
+		);
+		const content =
+			`# ${this.t("mergeNamePlaceholder")}\n\n` +
+			`## References\n\n` +
+			`${sections.join("\n\n") || "_No references found._"}\n`;
+
+		return {
+			sections,
+			content,
+			documentCount: sections.length,
+			referenceCount
+		};
+	}
+
+	async generateMergedMasterIndex(
+		masterPaths: string[],
+		name: string,
+		folder: string
+	): Promise<void> {
+		const plan = await this.previewMergedMasterIndexes(masterPaths);
+		const cleanName = name
+			.replace(/[\\/:*?"<>|]/g, "-")
+			.replace(/\s+/g, " ")
+			.trim();
+		const cleanFolder = folder
+			.replace(/\\/g, "/")
+			.replace(/^\/+|\/+$/g, "");
+		if (!cleanName || !cleanFolder) {
+			throw new Error(this.t("mergeAtLeastTwo"));
+		}
+		const outputFolder = this.isMasterFolderPath(cleanFolder)
+			? cleanFolder
+			: `${this.getMasterFolderName()}/${cleanFolder}`;
+
+		const basePath = `${outputFolder}/${cleanName}.md`;
+		let outputPath = basePath;
+		let suffix = 2;
+		while (this.app.vault.getAbstractFileByPath(outputPath)) {
+			outputPath = `${outputFolder}/${cleanName} (${suffix}).md`;
+			suffix++;
+		}
+
+		await this.ensureFolder(outputFolder);
+		const content =
+			`# ${cleanName}\n\n` +
+			`## References\n\n` +
+			`${plan.sections.join("\n\n") || "_No references found._"}\n`;
+		await this.app.vault.create(outputPath, content);
+	}
+
 	private async calculateCrossReferencePlan(
 		masterPaths: string[]
 	): Promise<CrossReferencePlan> {
@@ -5903,7 +6416,13 @@ export default class ConceptIndexerPlugin extends Plugin {
 			const key = this.getMasterSectionKey(section);
 
 			if (key) {
-				currentByKey.set(key, section);
+				const existingSection = currentByKey.get(key);
+				currentByKey.set(
+					key,
+					existingSection
+						? this.mergeMasterSection(existingSection, section)
+						: this.mergeMasterSection("", section)
+				);
 			}
 		}
 
@@ -5943,7 +6462,11 @@ export default class ConceptIndexerPlugin extends Plugin {
 				this.getMasterSectionKey(currentSection);
 
 			if (!key || !seenKeys.has(key)) {
-				merged.push(currentSection);
+				merged.push(
+					key
+						? currentByKey.get(key) ?? currentSection
+						: currentSection
+				);
 
 				if (key) {
 					seenKeys.add(key);
@@ -6015,19 +6538,36 @@ export default class ConceptIndexerPlugin extends Plugin {
 				}
 
 				const link = referenceMatch[1];
+				const excerpt =
+					index + 1 < lines.length &&
+					/^\s+>/.test(lines[index + 1])
+						? lines[index + 1]
+						: undefined;
 
 				if (seenReferenceLinks.has(link)) {
+					if (excerpt) {
+						const existingIndex = mergedLines.findIndex(
+							(line) =>
+								line.match(/^[-*]\s+\[\[([^|\]]+)/)?.[1] ===
+								link
+						);
+						if (
+							existingIndex >= 0 &&
+							!/^\s+>/.test(
+								mergedLines[existingIndex + 1] ?? ""
+							)
+						) {
+							mergedLines.splice(existingIndex + 1, 0, excerpt);
+						}
+					}
 					continue;
 				}
 
 				seenReferenceLinks.add(link);
 				mergedLines.push(lines[index]);
 
-				if (
-					index + 1 < lines.length &&
-					/^\s+>/.test(lines[index + 1])
-				) {
-					mergedLines.push(lines[index + 1]);
+				if (excerpt) {
+					mergedLines.push(excerpt);
 					index++;
 				}
 			}

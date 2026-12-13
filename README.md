@@ -8,6 +8,17 @@ Mechanical concept indexer for Obsidian.
 
 Concept Indexer searches for a concept across your Markdown vault, creates wikilinks, generates master pages with contextual references, and maintains a global concept index.
 
+## What's New in v2.2.0
+
+- Added Merge Indexes mode.
+- Merge multiple master indexes into a single index.
+- Remove duplicate references while preserving excerpts.
+- Support merging indexes from different folders.
+- Added individual and global folder collapse controls.
+- Highlight folders containing selected indexes.
+- Preserve original indexes and documents.
+
+
 ## Recent Bug Fixes
 
 ### Whole-Word Matching (v2.1.5)
